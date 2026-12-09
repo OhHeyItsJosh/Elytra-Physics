@@ -87,9 +87,9 @@ public class ListEntryList<T> extends ContainerObjectSelectionList<ListEntryList
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean b) {
             this.addButton.setPosition(this.getContentX() + (ListEntryList.this.getRowWidth() / 2) - (this.addButton.getWidth() / 2), this.getContentY() + ConfigFieldList.ROW_PADDING);
-            this.addButton.extractRenderState(graphics, mouseX, mouseY, delta);
+            this.addButton.extractRenderState(graphics);
         }
 
         @Override
@@ -122,14 +122,14 @@ public class ListEntryList<T> extends ContainerObjectSelectionList<ListEntryList
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean bl, float delta) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean b) {
             int y = this.getContentY() + ConfigFieldList.ROW_PADDING;
 
             this.removeButton.setPosition(ListEntryList.this.scrollBarX() - ConfigFieldList.ROW_PADDING - this.removeButton.getWidth(), y);
-            this.removeButton.extractRenderState(graphics, mouseX, mouseY, delta);
+            this.removeButton.extractRenderState(graphics);
 
             this.valueEditBox.setPosition(this.getContentX() + ConfigFieldList.ROW_PADDING, y);
-            this.valueEditBox.extractRenderState(graphics, mouseX, mouseY, delta);
+            this.valueEditBox.extractRenderState(graphics);
         }
 
         @Override

@@ -67,29 +67,29 @@ public class ConfigFieldList extends ContainerObjectSelectionList<ConfigFieldLis
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             int y = this.getContentY() + ConfigFieldList.ROW_PADDING;
 
             // render reset button
             this.resetButton.active = !this.configValue.isDefault();
             this.resetButton.setPosition(this.parent.scrollBarX() - this.resetButton.getWidth() - CONTENT_PADDING, y);
 
-            this.resetButton.extractRenderState(graphics, mouseX, mouseY, delta);
+            this.resetButton.extractRenderState(graphics);
 
             // render label
             Font font = this.parent.minecraft.font;
             int textVerticalOffset = (ConfigFieldList.ROW_HEIGHT - font.lineHeight) / 2;
 
             this.displayText.setPosition(this.getContentX() + CONTENT_PADDING, y + textVerticalOffset);
-            this.displayText.extractRenderState(graphics, mouseX, mouseY, delta);
+            this.displayText.extractRenderState(graphics);
 
             // render input widget
             AbstractWidget widget = this.configValue.getWidget();
             widget.setPosition(this.parent.scrollBarX() - (CONTENT_PADDING * 2) - this.resetButton.getWidth() - widget.getWidth(), y);
-            widget.extractRenderState(graphics, mouseX, mouseY, delta);
+            widget.extractRenderState(graphics);
 
             // tooltip
-            this.tooltipHolder.refreshTooltipForNextRenderPass(graphics, mouseX, mouseY, hovered, this.isFocused(), this.getRectangle());
+            this.tooltipHolder.refreshTooltipForNextRenderPass(graphics, graphics.mouseX(), graphics.mouseY(), hovered, this.isFocused(), this.getRectangle());
         }
 
         @Override
